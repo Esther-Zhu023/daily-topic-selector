@@ -1,0 +1,22 @@
+{
+  "name": "daily-topic-selector",
+  "version": "1.0",
+  "description": "每日选题助手 - 监控多个内容源，自动采集最新文章并推荐值得创作的话题。支持James Clear、Ben's Bites、Wait But Why、Hacker News、Product Hunt等。",
+  "author": "joe",
+  "triggers": [
+    "检查今天的更新",
+    "抓取最新文章",
+    "更新内容库",
+    "今天值得写什么",
+    "推荐选题",
+    "有什么好话题"
+  ],
+  "features": [
+    "自动监控5+内容源",
+    "URL去重，只关注新内容",
+    "macOS定时任务支持（每天9am）",
+    "智能选题推荐，结合乔木写作风格",
+    "多来源热度分析"
+  ],
+  "created": "2025-12-24"
+}

@@ -1,0 +1,85 @@
+{
+  "user_profile": {
+    "name": "Joe",
+    "writing_style": "qiaomu",
+    "interests": [
+      "AI",
+      "Machine Learning",
+      "LLM",
+      "AI Applications",
+      "Embodied AI",
+      "AI Tools",
+      "Prompt Engineering",
+      "AI Models",
+      "AI Agents",
+      "Multimodal AI",
+      "AI Reasoning",
+      "AI Coding Tools"
+    ],
+    "secondary_interests": [
+      "Engineering Philosophy",
+      "Product Design",
+      "Startup Stories",
+      "Cognitive Psychology",
+      "Decision Making",
+      "Creative Writing",
+      "Entrepreneurship",
+      "Hacker Culture"
+    ],
+    "excluded_topics": [
+      "DevOps",
+      "Infrastructure",
+      "Network",
+      "Database Administration",
+      "Legacy Systems"
+    ]
+  },
+  "recommendation_preferences": {
+    "min_articles_per_topic": 3,
+    "max_recommendations": 6,
+    "preferred_sources": [
+      "Import AI",
+      "Hugging Face Papers",
+      "Ben's Bites",
+      "TLDR AI",
+      "袁超发技术博客",
+      "Farnam Street Brain Food",
+      "Paul Graham Essays"
+    ],
+    "scoring_weights": {
+      "interest_match": 0.4,
+      "depth_potential": 0.3,
+      "timeliness": 0.2,
+      "controversy": 0.1
+    }
+  },
+  "content_filters": {
+    "ai_keywords": [
+      "AI", "GPT", "LLM", "Claude", "ChatGPT", "OpenAI", "Anthropic",
+      "Machine Learning", "Deep Learning", "Neural Network", "Transformer",
+      "Diffusion", "Agent", "Vision Language Model", "Multimodal", "Reasoning", "o1", "o3",
+      "Reinforcement Learning", "Self-improving", "Embodied Intelligence",
+      "Training", "Fine-tuning", "RAG", "Prompt", "Context Window", "Token",
+      "Inference", "Model", "Gemini", "Llama", "Mistral", "DeepSeek", "Qwen",
+      "Coding Assistant", "Code Generation", "AI Editor", "Copilot", "Cursor",
+      "Image Generation", "Video Generation", "Audio Model", "TTS", "Voice",
+      "Retrieval", "Embedding", "Vector Database", "Knowledge Graph"
+    ],
+    "exclude_keywords": [
+      "Kubernetes", "Docker Swarm", "Ansible", "Terraform",
+      "MySQL Replication", "Redis Cluster", "Nginx Config",
+      "AI Safety", "AI Ethics", "Alignment", "Existential Risk",
+      "AI Governance", "AI Regulation", "Superintelligence", "AGI Risk",
+      "AI Doom", "P(doom)", "AI Takeover", "Rogue AI"
+    ]
+  },
+  "writing_goals": {
+    "article_types": [
+      "深度分析（2000-3000字）",
+      "技术解读（1500-2000字）",
+      "观点评论（1000-1500字）"
+    ],
+    "target_audience": "对AI感兴趣但不一定有技术背景的读者",
+    "tone": "conversational, philosophical, insightful"
+  }
+}

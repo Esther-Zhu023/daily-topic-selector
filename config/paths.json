@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "description": "daily-topic-selector 输出路径配置 - 所有用户可见文件统一保存到知识库",
+
+  "_comment_output_base": "基础输出目录 - 所有生成的文件都保存到此处",
+  "output_base_dir": "~/乔木新知识库/01.inbox/素材索引",
+
+  "_comment_files": "日常生成的文件名",
+  "files": {
+    "content_log": "content_log.md",
+    "recommendations": "recommendations.md"
+  },
+
+  "_comment_index": "索引文件的命名模板",
+  "index_files": {
+    "weekly_template": "{year}-第{week}周.md",
+    "starred": "⭐️收藏精选.md"
+  },
+
+  "_comment_internal": "内部状态文件仍保留在技能目录",
+  "internal_files": {
+    "state": "data/state.json"
+  }
+}

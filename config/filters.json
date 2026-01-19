@@ -1,0 +1,77 @@
+{
+  "blacklist": {
+    "keywords": {
+      "title": [
+        "lua",
+        "lisp",
+        "haskell",
+        "rust compiler",
+        "UEFI",
+        "GPIB",
+        "FPGA",
+        "HBM",
+        "scheduler",
+        "garbage collection",
+        "TCP_NODELAY",
+        "HTTP caching",
+        "PostgreSQL",
+        "NixOS",
+        "LoongArch",
+        "LSP support",
+        "fined",
+        "law blocked",
+        "spying",
+        "privacy",
+        "router",
+        "font",
+        "typeface",
+        "runway design",
+        "billiards",
+        "μs off",
+        "redactions",
+        "charts in slides",
+        "lockfiles",
+        "SBOM"
+      ],
+      "url": [
+        "twitter.com",
+        "x.com"
+      ],
+      "summary": [
+        "sponsor"
+      ]
+    },
+    "sources": {
+      "Wait But Why": {
+        "exclude_url_patterns": [
+          "#comments$"
+        ]
+      }
+    }
+  },
+  "whitelist": {
+    "keywords": {
+      "title": [
+        "AI",
+        "LLM",
+        "GPT",
+        "Claude",
+        "transformer",
+        "machine learning",
+        "engineering blog",
+        "architecture",
+        "design philosophy",
+        "bootstrapped",
+        "startup",
+        "senior engineer",
+        "coding",
+        "software design"
+      ]
+    }
+  },
+  "rules": {
+    "apply_order": "blacklist_first",
+    "case_sensitive": false,
+    "comment": "黑名单优先：先过滤黑名单，再检查白名单"
+  }
+}
