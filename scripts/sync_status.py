@@ -119,6 +119,9 @@ def sync_status_to_state():
         return
 
     md_files = list(INDEX_DIR.glob("*.md"))
+    # 排除 ._ 开头的临时文件
+    md_files = [f for f in md_files if not f.name.startswith("._")]
+    
     if not md_files:
         print(f"  ⚠️  未找到markdown索引文件")
         return

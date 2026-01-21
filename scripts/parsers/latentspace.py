@@ -26,7 +26,7 @@ def parse_latentspace(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问 Latent Space Podcast RSS...", file=sys.stderr)
         xml_content = fetch_html("https://www.latent.space/feed")
@@ -72,6 +72,8 @@ def parse_latentspace(source):
         else:
             print(f"  ⚠️  Latent Space 解析失败", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ Latent Space 抓取失败: {e}", file=sys.stderr)
         import traceback

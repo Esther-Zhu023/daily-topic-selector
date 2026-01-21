@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.zhuxiaolin.daily-topic-processor</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/zhuxiaolin/Downloads/daily-topic-selector/scripts/auto_process.sh</string>
+    </array>
+    
+    <!-- 测试模式：每30秒运行一次 -->
+    <key>StartInterval</key>
+    <integer>30</integer>
+    
+    <!-- 确保加载时立即运行一次 -->
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>StandardOutPath</key>
+    <string>/tmp/daily_topic_processor.out</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/daily_topic_processor.err</string>
+</dict>
+</plist>

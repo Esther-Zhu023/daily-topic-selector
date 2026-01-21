@@ -27,7 +27,7 @@ def parse_bensbites(source):
         # 导入 web_utils（已有的 curl 封装）
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         # 直接访问 RSS feed（简单有效）
         print("  访问 Ben's Bites RSS feed...", file=sys.stderr)
@@ -97,6 +97,8 @@ def parse_bensbites(source):
         else:
             print(f"  ✅ Ben's Bites 发现 {len(articles)} 篇文章", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ Ben's Bites 抓取失败: {e}", file=sys.stderr)
         import traceback

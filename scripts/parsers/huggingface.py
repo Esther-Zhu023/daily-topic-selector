@@ -9,7 +9,7 @@ from pathlib import Path
 import json
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
-from web_utils import fetch_html
+from web_utils import fetch_html, NetworkError
 
 def parse_huggingface(source):
     """
@@ -70,6 +70,8 @@ def parse_huggingface(source):
 
     except json.JSONDecodeError as e:
         print(f"  ⚠️  JSON 解析失败: {e}", file=sys.stderr)
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ⚠️  Hugging Face API 错误: {e}", file=sys.stderr)
 

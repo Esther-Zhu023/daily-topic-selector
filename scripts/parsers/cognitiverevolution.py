@@ -26,7 +26,7 @@ def parse_cognitiverevolution(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问 Cognitive Revolution RSS...", file=sys.stderr)
         xml_content = fetch_html("https://feeds.megaphone.fm/RINTP3108857801")
@@ -72,6 +72,8 @@ def parse_cognitiverevolution(source):
         else:
             print(f"  ⚠️  Cognitive Revolution 解析失败", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ Cognitive Revolution 抓取失败: {e}", file=sys.stderr)
         import traceback

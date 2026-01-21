@@ -13,3 +13,12 @@ data/*.error.log
 .last_reset
 __MACOSX
 data/state.json
+
+# Local test files
+.trae/
+*.md
+!README.md
+!CLAUDE.md
+!SKILL.md
+scripts/*.md
+content_log.md

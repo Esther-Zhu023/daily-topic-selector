@@ -26,7 +26,7 @@ def parse_hours80k(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问 80,000 Hours Podcast RSS...", file=sys.stderr)
         xml_content = fetch_html("https://feeds.transistor.fm/80000-hours-podcast")
@@ -72,6 +72,8 @@ def parse_hours80k(source):
         else:
             print(f"  ⚠️  80,000 Hours 解析失败", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ 80,000 Hours 抓取失败: {e}", file=sys.stderr)
         import traceback

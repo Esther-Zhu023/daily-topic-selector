@@ -3,7 +3,7 @@
   "description": "daily-topic-selector 输出路径配置 - 所有用户可见文件统一保存到知识库",
 
   "_comment_output_base": "基础输出目录 - 所有生成的文件都保存到此处",
-  "output_base_dir": "~/乔木新知识库/01.inbox/素材索引",
+  "output_base_dir": "/Volumes/ORICO/esther/01.inbox/素材索引",
 
   "_comment_files": "日常生成的文件名",
   "files": {

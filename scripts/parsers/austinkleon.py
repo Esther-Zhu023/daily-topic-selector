@@ -26,7 +26,7 @@ def parse_austinkleon(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问 Austin Kleon Substack RSS...", file=sys.stderr)
         xml_content = fetch_html("https://austinkleon.substack.com/feed")
@@ -78,6 +78,8 @@ def parse_austinkleon(source):
         else:
             print(f"  ⚠️  Austin Kleon 解析失败", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ Austin Kleon 抓取失败: {e}", file=sys.stderr)
         import traceback

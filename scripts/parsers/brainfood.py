@@ -26,7 +26,7 @@ def parse_brainfood(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问 Brain Food RSS...", file=sys.stderr)
         xml_content = fetch_html("https://fs.blog/feed/")
@@ -82,6 +82,8 @@ def parse_brainfood(source):
         else:
             print(f"  ⚠️  Brain Food 解析失败", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ Brain Food 抓取失败: {e}", file=sys.stderr)
         import traceback

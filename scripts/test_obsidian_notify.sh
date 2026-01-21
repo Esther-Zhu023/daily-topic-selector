@@ -1,7 +1,29 @@
 #!/bin/bash
 # 测试Obsidian集成通知
+# v2.0 - 动态路径
 
-WEEKLY_FILE="$HOME/乔木新知识库/03.项目/AI不插电/素材索引/2026-第1周.md"
+SKILL_DIR="$HOME/Downloads/daily-topic-selector"
+CONFIG_PATH="$SKILL_DIR/config/paths.json"
+
+# 获取输出目录
+if [ -f "$CONFIG_PATH" ]; then
+    OUTPUT_DIR=$(python3 -c "import json, os; print(os.path.expanduser(json.load(open('$CONFIG_PATH'))['output_base_dir']))")
+else
+    OUTPUT_DIR="/Volumes/ORICO/esther/01.inbox/素材索引"
+fi
+
+# 计算当前周文件
+YEAR=$(date '+%Y')
+WEEK=$(date '+%V' | sed 's/^0//')
+WEEKLY_FILE="$OUTPUT_DIR/${YEAR}-第${WEEK}周.md"
+
+# 确保目录和文件存在(用于测试)
+mkdir -p "$OUTPUT_DIR"
+if [ ! -f "$WEEKLY_FILE" ]; then
+    echo "# 测试周刊 ${YEAR}-第${WEEK}周" > "$WEEKLY_FILE"
+    echo "- [ ] 测试条目" >> "$WEEKLY_FILE"
+fi
+
 NEW_COUNT=4
 
 echo "🧪 测试场景：发现 $NEW_COUNT 篇新文章"
@@ -26,6 +48,7 @@ tell application "System Events"
 📂 $(basename "$WEEKLY_FILE")" buttons {"稍后查看", "打开 Obsidian"} default button "打开 Obsidian" with title "📚 每日选题助手" with icon note)
 
     if userChoice is "打开 Obsidian" then
+        # 使用 Obsidian URI 协议打开文件
         do shell script "open 'obsidian://open?path=$ENCODED_PATH'"
     end if
 end tell

@@ -6,10 +6,15 @@
 import subprocess
 import sys
 
+class NetworkError(Exception):
+    """网络请求失败异常"""
+    pass
+
 def fetch_html(url):
     """
     使用curl获取HTML内容
-    返回HTML字符串，失败返回None
+    返回HTML字符串
+    失败时抛出 NetworkError
     """
     try:
         result = subprocess.run(
@@ -22,15 +27,15 @@ def fetch_html(url):
         if result.returncode == 0:
             return result.stdout
         else:
-            print(f"  ⚠️  curl failed: {result.stderr}", file=sys.stderr)
-            return None
+            error_msg = result.stderr.strip() if result.stderr else "Unknown curl error"
+            raise NetworkError(f"curl failed: {error_msg}")
 
     except subprocess.TimeoutExpired:
-        print(f"  ⚠️  Timeout fetching {url}", file=sys.stderr)
-        return None
+        raise NetworkError(f"Timeout fetching {url}")
     except Exception as e:
-        print(f"  ⚠️  Error fetching {url}: {e}", file=sys.stderr)
-        return None
+        if isinstance(e, NetworkError):
+            raise
+        raise NetworkError(f"Error fetching {url}: {e}")
 
 def extract_links(html, pattern):
     """

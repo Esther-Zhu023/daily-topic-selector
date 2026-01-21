@@ -4,7 +4,15 @@
 """
 
 import re
+import sys
 from pathlib import Path
+from datetime import datetime
+
+# 添加共享模块路径
+SCRIPT_DIR = Path(__file__).parent
+sys.path.insert(0, str(SCRIPT_DIR / "shared"))
+
+from path_utils import get_weekly_index_path
 
 # 翻译映射表（核心技术词汇）
 TECH_TERMS = {
@@ -168,26 +176,43 @@ def rate_article(title):
     return "⭐⭐⭐"
 
 def main():
-    file_path = Path("/Users/joe/乔木新知识库/03.项目/AI不插电/素材索引/2026-第1周.md")
+    # 动态获取当前周的文件路径
+    now = datetime.now()
+    year = now.year
+    week = now.isocalendar()[1]
+    
+    file_path = get_weekly_index_path(year, week)
+    
+    if not file_path.exists():
+        print(f"⚠️ 文件不存在: {file_path}")
+        return
+
+    print(f"📄 处理周刊文件: {file_path}")
 
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
     lines = content.split('\n')
     new_lines = []
+    
+    translated_count = 0
 
     for line in lines:
         if line.startswith("### ") and " / " not in line and line != "### ":
             # 提取英文标题
             english = line[4:].strip()
+            
+            # 这里暂时使用简单的字典匹配，实际场景建议接入LLM API
             chinese = translate_title(english)
-            rating = rate_article(english)
-
-            # 如果翻译成功（不等于原文），添加双语+评分
+            
+            # 只有在字典中有匹配时才评分，否则默认为空
+            # (为了避免未翻译的标题被随意打分)
             if chinese != english:
+                rating = rate_article(english)
                 new_line = f"### {english} / {chinese} {rating}"
+                translated_count += 1
             else:
-                # 保持原样（待手动处理）
+                # 保持原样
                 new_line = line
 
             new_lines.append(new_line)
@@ -198,7 +223,7 @@ def main():
     with open(file_path, "w", encoding="utf-8") as f:
         f.write('\n'.join(new_lines))
 
-    print("✅ 自动翻译完成！")
+    print(f"✅ 自动翻译完成！已处理 {translated_count} 条。")
 
 if __name__ == "__main__":
     main()

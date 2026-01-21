@@ -10,7 +10,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
-from web_utils import fetch_html
+from web_utils import fetch_html, NetworkError
 
 # ========================================
 # ASCII: Beehiiv RSS Parser
@@ -75,6 +75,8 @@ def parse_beehiiv_rss(source):
 
     except ET.ParseError as e:
         print(f"  ⚠️  {source_name} XML 解析失败: {e}", file=sys.stderr)
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ⚠️  {source_name} 解析错误: {e}", file=sys.stderr)
 

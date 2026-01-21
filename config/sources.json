@@ -8,7 +8,7 @@
       "parser": "jamesclear",
       "enabled": true,
       "check_interval_hours": 168,
-      "last_checked": "2026-01-15T03:19:43.101932+00:00"
+      "last_checked": "2026-01-20T11:07:33.556439+00:00"
     },
     {
       "id": "bensbites",
@@ -19,7 +19,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:19:45.239291+00:00"
+      "last_checked": "2026-01-20T11:07:36.020962+00:00"
     },
     {
       "id": "tldrai",
@@ -30,7 +30,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:19:47.384497+00:00"
+      "last_checked": "2026-01-20T11:07:37.750033+00:00"
     },
     {
       "id": "importai",
@@ -41,7 +41,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:19:49.698413+00:00"
+      "last_checked": "2026-01-20T10:30:46.211611+00:00"
     },
     {
       "id": "nlp-elvis",
@@ -52,7 +52,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 5,
-      "last_checked": "2026-01-15T03:19:51.876739+00:00"
+      "last_checked": "2026-01-20T10:30:46.458646+00:00"
     },
     {
       "id": "interconnects",
@@ -63,7 +63,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 5,
-      "last_checked": "2026-01-15T03:19:53.919289+00:00"
+      "last_checked": "2026-01-20T10:30:46.710019+00:00"
     },
     {
       "id": "huggingface",
@@ -75,7 +75,7 @@
       "check_interval_hours": 24,
       "limit": 15,
       "min_votes": 20,
-      "last_checked": "2026-01-15T03:19:56.267607+00:00"
+      "last_checked": "2026-01-20T10:30:47.401056+00:00"
     },
     {
       "id": "waitbutwhy",
@@ -85,7 +85,7 @@
       "parser": "waitbutwhy",
       "enabled": true,
       "check_interval_hours": 168,
-      "last_checked": "2026-01-15T03:19:58.079302+00:00"
+      "last_checked": "2026-01-20T11:07:42.458019+00:00"
     },
     {
       "id": "hackernews",
@@ -96,7 +96,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 8,
-      "last_checked": "2026-01-15T03:19:59.828452+00:00"
+      "last_checked": "2026-01-20T11:07:44.797289+00:00"
     },
     {
       "id": "producthunt",
@@ -107,7 +107,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:01.185419+00:00"
+      "last_checked": "2026-01-20T11:07:45.810427+00:00"
     },
     {
       "id": "yuanchaofa",
@@ -118,7 +118,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:03.461742+00:00"
+      "last_checked": "2026-01-20T11:07:46.978772+00:00"
     },
     {
       "id": "brainfood",
@@ -129,7 +129,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:05.447368+00:00"
+      "last_checked": "2026-01-20T11:07:48.916150+00:00"
     },
     {
       "id": "austinkleon",
@@ -140,7 +140,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:07.616233+00:00"
+      "last_checked": "2026-01-20T10:30:56.043635+00:00"
     },
     {
       "id": "paulgraham",
@@ -151,7 +151,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 15,
-      "last_checked": "2026-01-15T03:20:09.556802+00:00"
+      "last_checked": "2026-01-20T11:07:51.912277+00:00"
     },
     {
       "id": "lexfridman",
@@ -162,7 +162,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:16.504487+00:00"
+      "last_checked": "2026-01-20T11:07:55.384036+00:00"
     },
     {
       "id": "cognitiverevolution",
@@ -173,7 +173,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:19.134031+00:00"
+      "last_checked": "2026-01-20T11:08:02.452333+00:00"
     },
     {
       "id": "hours80k",
@@ -184,7 +184,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:21.664866+00:00"
+      "last_checked": "2026-01-20T11:08:06.819725+00:00"
     },
     {
       "id": "latentspace",
@@ -195,7 +195,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:24.083191+00:00"
+      "last_checked": "2026-01-20T11:08:21.897385+00:00"
     },
     {
       "id": "oneusefulthing",
@@ -206,7 +206,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:26.335175+00:00"
+      "last_checked": "2026-01-20T11:08:25.277164+00:00"
     },
     {
       "id": "hackernoon-lifehacking",
@@ -217,7 +217,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:29.448169+00:00"
+      "last_checked": "2026-01-20T11:08:27.197537+00:00"
     },
     {
       "id": "hackernoon-writing",
@@ -228,7 +228,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:31.875204+00:00"
+      "last_checked": "2026-01-20T11:08:29.059305+00:00"
     },
     {
       "id": "hackernoon-pm",
@@ -239,7 +239,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:34.099244+00:00"
+      "last_checked": "2026-01-20T11:08:30.352441+00:00"
     },
     {
       "id": "kdnuggets-ai",
@@ -250,7 +250,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:36.078579+00:00"
+      "last_checked": "2026-01-20T11:08:32.755556+00:00"
     },
     {
       "id": "scotthyoung",
@@ -261,7 +261,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:39.165357+00:00"
+      "last_checked": "2026-01-20T11:08:36.697729+00:00"
     },
     {
       "id": "readwise-wise",
@@ -272,7 +272,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 10,
-      "last_checked": "2026-01-15T03:20:44.441103+00:00"
+      "last_checked": "2026-01-20T11:08:42.191891+00:00"
     },
     {
       "id": "dcthemedian",
@@ -283,7 +283,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 3,
-      "last_checked": "2026-01-15T03:20:49.026914+00:00"
+      "last_checked": "2026-01-20T10:31:35.691916+00:00"
     },
     {
       "id": "markmcneilly",
@@ -294,7 +294,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 3,
-      "last_checked": "2026-01-15T03:20:51.347039+00:00"
+      "last_checked": "2026-01-20T10:31:36.008809+00:00"
     },
     {
       "id": "businessanalytics",
@@ -316,7 +316,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 3,
-      "last_checked": "2026-01-15T03:20:53.718252+00:00"
+      "last_checked": "2026-01-20T11:08:45.378175+00:00"
     },
     {
       "id": "therundown",
@@ -327,7 +327,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 3,
-      "last_checked": "2026-01-15T03:20:56.352733+00:00"
+      "last_checked": "2026-01-20T11:08:47.937081+00:00"
     },
     {
       "id": "theneuron",
@@ -338,7 +338,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 3,
-      "last_checked": "2026-01-15T03:20:58.657071+00:00"
+      "last_checked": "2026-01-20T11:08:51.871586+00:00"
     },
     {
       "id": "aileadershipedge",
@@ -349,7 +349,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 3,
-      "last_checked": "2026-01-15T03:21:00.810277+00:00"
+      "last_checked": "2026-01-20T10:31:42.179867+00:00"
     },
     {
       "id": "chinai",
@@ -360,7 +360,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 3,
-      "last_checked": "2026-01-15T03:21:02.765612+00:00"
+      "last_checked": "2026-01-20T11:08:54.958254+00:00"
     },
     {
       "id": "memia",
@@ -371,7 +371,7 @@
       "enabled": true,
       "check_interval_hours": 168,
       "limit": 5,
-      "last_checked": "2026-01-15T03:21:05.128087+00:00"
+      "last_checked": "2026-01-20T10:31:42.776359+00:00"
     },
     {
       "id": "ai2roi",
@@ -382,7 +382,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 5,
-      "last_checked": "2026-01-15T03:21:07.575722+00:00"
+      "last_checked": "2026-01-20T10:31:43.070395+00:00"
     },
     {
       "id": "natesnewsletter",
@@ -393,7 +393,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 5,
-      "last_checked": "2026-01-15T03:21:10.371978+00:00"
+      "last_checked": "2026-01-20T10:31:43.529967+00:00"
     },
     {
       "id": "aichangeseverything",
@@ -404,7 +404,7 @@
       "enabled": true,
       "check_interval_hours": 24,
       "limit": 5,
-      "last_checked": "2026-01-15T03:21:19.047640+00:00"
+      "last_checked": "2026-01-20T10:31:43.821456+00:00"
     }
   ]
 }

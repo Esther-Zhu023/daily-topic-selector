@@ -16,6 +16,7 @@ SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR / "parsers"))
 sys.path.insert(0, str(SCRIPT_DIR / "shared"))
 
+from web_utils import NetworkError
 from jamesclear import parse_jamesclear
 from bensbites import parse_bensbites
 from waitbutwhy import parse_waitbutwhy
@@ -269,11 +270,22 @@ def fetch_all():
 
     # 收集新文章
     all_new_articles = []
+    
+    # 统计信息
+    stats = {
+        "total": 0,
+        "success": 0,
+        "skipped": 0,
+        "failed": 0
+    }
+    skip_details = []
 
     # 遍历所有启用的来源
     for source in sources:
         if not source["enabled"]:
             continue
+            
+        stats["total"] += 1
 
         source_id = source["id"]
         parser_name = source["parser"]
@@ -283,6 +295,7 @@ def fetch_all():
         # 获取解析器
         if parser_name not in PARSERS:
             print(f"  ❌ 未找到解析器: {parser_name}")
+            stats["failed"] += 1
             continue
 
         parser = PARSERS[parser_name]
@@ -319,19 +332,38 @@ def fetch_all():
                     })
 
             print(f"  ✅ 发现 {len(new_articles)} 篇新文章")
-
+            
             # 更新来源的last_checked
             source["last_checked"] = datetime.now(timezone.utc).isoformat()
+            stats["success"] += 1
+
+        except NetworkError as e:
+            print(f"  ⚠️  跳过 (网络错误): {e}")
+            stats["skipped"] += 1
+            skip_details.append(f"{source['name']}: {e}")
 
         except Exception as e:
             print(f"  ❌ 抓取失败: {e}")
             import traceback
             traceback.print_exc()
+            stats["failed"] += 1
 
     # 保存状态
     state["last_global_check"] = datetime.now(timezone.utc).isoformat()
     save_state(state)
     save_sources(sources)
+    
+    # 输出测试报告
+    print("\n" + "="*50)
+    print("📊 测试执行报告")
+    print("="*50)
+    print(f"总测试用例数: {stats['total']}")
+    print(f"✅ 成功执行数: {stats['success']}")
+    print(f"⏭️  跳过数: {stats['skipped']}")
+    for detail in skip_details:
+        print(f"   - {detail}")
+    print(f"❌ 失败数: {stats['failed']}")
+    print("="*50)
 
     # 追加到周刊和完整历史
     if all_new_articles:

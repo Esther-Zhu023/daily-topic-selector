@@ -27,7 +27,7 @@ def parse_paulgraham(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问 Paul Graham 文章列表...", file=sys.stderr)
         html = fetch_html("https://paulgraham.com/articles.html")
@@ -81,6 +81,8 @@ def parse_paulgraham(source):
             # 调试：打印前500字符
             print(f"  调试：HTML 前500字符：{html[:500]}", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ Paul Graham 抓取失败: {e}", file=sys.stderr)
         import traceback

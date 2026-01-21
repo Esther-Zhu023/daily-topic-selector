@@ -26,7 +26,7 @@ def parse_yuanchaofa(source):
     try:
         SCRIPT_DIR = Path(__file__).parent.parent
         sys.path.insert(0, str(SCRIPT_DIR / "shared"))
-        from web_utils import fetch_html
+        from web_utils import fetch_html, NetworkError
 
         print("  访问袁超发博客 RSS...", file=sys.stderr)
         xml_content = fetch_html("https://yuanchaofa.com/rss.xml")
@@ -73,6 +73,8 @@ def parse_yuanchaofa(source):
         else:
             print(f"  ⚠️  袁超发博客解析失败", file=sys.stderr)
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ❌ 袁超发博客抓取失败: {e}", file=sys.stderr)
         import traceback

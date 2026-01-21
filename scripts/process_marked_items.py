@@ -25,7 +25,40 @@ from datetime import datetime, timezone
 SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR / "shared"))
 
-from path_utils import get_output_dir, get_starred_index_path
+from path_utils import get_output_dir, get_starred_index_path, get_state_file_path
+import json
+
+
+# ============================================================
+# 状态同步
+# ============================================================
+
+def load_state():
+    state_path = get_state_file_path()
+    if state_path.exists():
+        with open(state_path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    return {"seen_articles": []}
+
+def save_state(state):
+    state_path = get_state_file_path()
+    with open(state_path, 'w', encoding='utf-8') as f:
+        json.dump(state, f, indent=2, ensure_ascii=False)
+
+def update_article_status(state, url, new_status):
+    """更新state中对应文章的状态"""
+    if not url:
+        return False
+        
+    updated = False
+    for article in state.get("seen_articles", []):
+        if article.get("url") == url:
+            article["status"] = new_status
+            article["status_updated_at"] = datetime.now(timezone.utc).isoformat()
+            updated = True
+            # 注意：不要break，可能有重复URL（虽然理论上不应该）
+            
+    return updated
 
 
 # ============================================================
@@ -60,13 +93,14 @@ def parse_weekly_file(file_path):
     to_archive = []
     to_star = []
     to_keep = []
+    to_write = []  # 新增：待写条目列表，用于更新状态
 
     i = 0
     current_source = None
 
     while i < len(lines):
         line = lines[i]
-
+        
         # 检测来源标题（### Source）
         if line.startswith('### '):
             current_source = line.strip().replace('### ', '')
@@ -74,15 +108,38 @@ def parse_weekly_file(file_path):
             i += 1
             continue
 
-        # 检测条目（- [ ] 或 - [x]）
-        checkbox_match = re.match(r'^- \[([ x])\] (.+)', line)
+        # 检测条目（支持 [x] 已读，[s] 或 [*] 收藏）
+        # [x] = 归档
+        # [s] / [*] = 收藏
+        # [!] / [w] = 待写 (保留)
+        checkbox_match = re.match(r'^- \[([ xXsS*!wW])\] (.+)', line)
 
         if checkbox_match:
-            checked = checkbox_match.group(1) == 'x'
+            mark_char = checkbox_match.group(1)
+            # 只要不是空格，都算已处理
+            checked = mark_char != ' '
             rest_of_line = checkbox_match.group(2)
 
-            # 检查是否有⭐️标记
-            starred = '⭐' in rest_of_line or '⭐️' in rest_of_line
+            # 检查收藏标记
+            # 1. Checkbox 内是 s, S, *
+            # 2. 或者标题行包含 ⭐, #star 等
+            # 注意：Obsidian 可能会自动把 [*] 渲染成其他样子，或者用户可能输入了中文全角符号？
+            # 我们增加一些兼容性检查
+            is_special_mark = mark_char in ['s', 'S', '*', '＊']
+            
+            starred_markers = ['⭐', '⭐️', '#star', '#fav', '#收藏']
+            has_star_text = any(m in rest_of_line for m in starred_markers)
+            
+            starred = is_special_mark or has_star_text
+            
+            # 检查待写标记 (To Write)
+            # 1. Checkbox 内是 !, w, W
+            # 2. 或者标题行包含 📒
+            is_write_mark = mark_char in ['!', 'w', 'W']
+            write_markers = ['📒', '#write', '#todo']
+            has_write_text = any(m in rest_of_line for m in write_markers)
+            
+            to_write_flag = is_write_mark or has_write_text
 
             # 提取标题
             title_match = re.search(r'\*\*标题\*\*:\s*(.+)', rest_of_line)
@@ -119,7 +176,13 @@ def parse_weekly_file(file_path):
                 i += 1
 
             # 分类处理
-            if checked and starred:
+            if to_write_flag: # 重命名变量避免冲突
+                # 待写 → 保持原位 (不归档，不收藏)
+                # 但需要记录下来更新状态
+                to_keep.extend(entry.raw_lines)
+                to_write.append(entry)
+                
+            elif checked and starred:
                 # 已读 + 收藏 → 转移到收藏库
                 to_star.append(entry)
             elif checked and not starred:
@@ -133,7 +196,7 @@ def parse_weekly_file(file_path):
             to_keep.append(line)
             i += 1
 
-    return to_archive, to_star, to_keep
+    return to_archive, to_star, to_keep, to_write
 
 
 # ============================================================
@@ -205,9 +268,14 @@ def add_to_starred(entries):
 
         # 构建新条目
         new_entries = []
+        starred_markers = ['⭐', '⭐️', '#star', '#fav', '#收藏']
+        
         for entry in entries:
-            # 移除标题中的⭐️标记
-            clean_title = entry.title.replace('⭐️', '').replace('⭐', '').strip()
+            # 移除标题中的⭐️标记和文本标签
+            clean_title = entry.title
+            for marker in starred_markers:
+                clean_title = clean_title.replace(marker, '')
+            clean_title = clean_title.strip()
 
             new_entries.append(f"### {clean_title}\n")
             new_entries.append(f"- **URL**: {entry.url}\n")
@@ -232,8 +300,14 @@ def add_to_starred(entries):
     else:
         # 如果没有该分类，在末尾创建
         new_entries = ["## 🤖 AI技术前沿\n\n"]
+        starred_markers = ['⭐', '⭐️', '#star', '#fav', '#收藏']
+        
         for entry in entries:
-            clean_title = entry.title.replace('⭐️', '').replace('⭐', '').strip()
+            clean_title = entry.title
+            for marker in starred_markers:
+                clean_title = clean_title.replace(marker, '')
+            clean_title = clean_title.strip()
+            
             new_entries.append(f"### {clean_title}\n")
             new_entries.append(f"- **URL**: {entry.url}\n")
             new_entries.append(f"- **来源**: {entry.source}\n")
@@ -268,14 +342,18 @@ def process_all_weekly_files():
     """
     output_dir = get_output_dir()
 
-    # 查找所有周刊文件（匹配 YYYY-第N周.md）
-    weekly_files = sorted(output_dir.glob("*-第*周.md"))
+    # 查找所有周刊文件（匹配 YYYY-第N周.md），排除 ._ 开头的临时文件
+    weekly_files = sorted([f for f in output_dir.glob("*-第*周.md") if not f.name.startswith("._")])
 
     if not weekly_files:
         print("📭 没有找到周刊文件")
         return
 
     print(f"🔍 扫描 {len(weekly_files)} 个周刊文件...\n")
+    
+    # 加载状态
+    state = load_state()
+    state_modified = False
 
     total_archived = 0
     total_starred = 0
@@ -292,17 +370,34 @@ def process_all_weekly_files():
         print(f"📄 处理 {weekly_file.name}...")
 
         # 解析文件
-        to_archive, to_star, to_keep = parse_weekly_file(weekly_file)
+        to_archive, to_star, to_keep, to_write = parse_weekly_file(weekly_file)
+        
+        # 更新待写状态
+        if to_write:
+            for entry in to_write:
+                if update_article_status(state, entry.url, "to_write"):
+                    state_modified = True
+            print(f"  📒 标记 {len(to_write)} 条为待写")
 
         # 归档已读-不感兴趣的条目
         if to_archive:
             archive_entries(to_archive, year, week)
             total_archived += len(to_archive)
+            
+            # 更新状态
+            for entry in to_archive:
+                if update_article_status(state, entry.url, "read"):
+                    state_modified = True
 
         # 转移收藏条目
         if to_star:
             add_to_starred(to_star)
             total_starred += len(to_star)
+            
+            # 更新状态
+            for entry in to_star:
+                if update_article_status(state, entry.url, "starred"):
+                    state_modified = True
 
         # 更新原文件（移除已处理条目）
         if to_archive or to_star:
@@ -313,6 +408,11 @@ def process_all_weekly_files():
             print(f"  💤 无需处理")
 
         print()
+        
+    # 保存状态更新
+    if state_modified:
+        save_state(state)
+        print(f"💾 已同步状态到 state.json")
 
     print("=" * 50)
     print(f"✨ 处理完成！")

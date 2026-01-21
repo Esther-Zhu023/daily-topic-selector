@@ -10,7 +10,7 @@ from pathlib import Path
 
 # 添加shared目录到路径
 sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
-from web_utils import fetch_html, extract_links
+from web_utils import fetch_html, NetworkError, extract_links
 
 def parse_jamesclear(source):
     """

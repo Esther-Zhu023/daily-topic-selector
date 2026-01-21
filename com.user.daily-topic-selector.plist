@@ -7,8 +7,8 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/bin/python3</string>
-        <string>/Users/joe/.claude/skills/daily-topic-selector/scripts/fetch_updates.py</string>
+        <string>/bin/bash</string>
+        <string>/Users/zhuxiaolin/Downloads/daily-topic-selector/scripts/auto_fetch_notify.sh</string>
     </array>
 
     <key>StartCalendarInterval</key>
@@ -20,9 +20,9 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/joe/.claude/skills/daily-topic-selector/data/cron.log</string>
+    <string>/Users/zhuxiaolin/Downloads/daily-topic-selector/data/launchd.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/Users/joe/.claude/skills/daily-topic-selector/data/cron.error.log</string>
+    <string>/Users/zhuxiaolin/Downloads/daily-topic-selector/data/launchd_error.log</string>
 </dict>
 </plist>

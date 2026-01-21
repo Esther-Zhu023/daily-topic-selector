@@ -4,25 +4,29 @@
 
 ## 快速开始
 
-### 1. 安装skill
+### 1. 安装与配置
 
-Skill已经安装在：`~/.claude/skills/daily-topic-selector/`
-
-### 2. 配置定时任务（可选）
+本工具现已支持一键安装到 `~/daily-topic-engine` 并自动配置后台整理服务。
 
 ```bash
-# 复制launchd配置到系统目录
-cp ~/.claude/skills/daily-topic-selector/com.user.daily-topic-selector.plist \
-   ~/Library/LaunchAgents/
-
-# 加载定时任务
-launchctl load ~/Library/LaunchAgents/com.user.daily-topic-selector.plist
-
-# 验证是否加载成功
-launchctl list | grep daily-topic
+cd scripts
+/bin/bash install_auto_run.sh
 ```
 
-配置后，系统会在每天早上9点自动抓取更新。
+运行上述脚本后：
+- 核心引擎会被安装到 `~/daily-topic-engine`
+- 自动整理服务（Auto Process）会在后台启动，每30秒检查一次您的 Obsidian 笔记
+
+### 2. Obsidian 工作流（新！）
+
+您可以在 Obsidian 中直接通过 Checkbox 状态来管理文章：
+
+- **归档 (Archive)**: `[x]`
+  - 打勾即可。文章会被移动到 `archived/` 目录。
+- **收藏 (Star)**: `[s]` 或 `[*]`
+  - 将 `[ ]` 改为 `[s]`。文章会被移动到 `⭐️收藏精选.md`。
+- **待写 (To Write)**: `[!]` 或 `[w]` (或者标题包含 📒)
+  - 将 `[ ]` 改为 `[!]`。文章会**保留在原地**，用于后续写作参考，不会被归档脚本移走。
 
 ### 3. 使用
 
@@ -131,6 +135,11 @@ python3 fetch_updates.py
 - curl不可用
 
 ## 版本
+
+v2.13 - 2026-01-20
+- 新增：Obsidian 极客工作流（支持 [s] 收藏, [!] 待写）
+- 新增：后台自动整理服务（每30秒检测）
+- 优化：安装脚本一键部署
 
 v1.0 - 2025-12-24
 

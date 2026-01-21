@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
-from web_utils import fetch_html
+from web_utils import fetch_html, NetworkError
 
 def parse_tldrai(source):
     """
@@ -73,6 +73,8 @@ def parse_tldrai(source):
                     "summary": "TLDR AI 文章"
                 })
 
+    except NetworkError:
+        raise
     except Exception as e:
         print(f"  ⚠️  TLDR AI 解析错误: {e}", file=sys.stderr)
 

@@ -10,7 +10,7 @@ from pathlib import Path
 from datetime import datetime, timedelta
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
-from web_utils import fetch_html
+from web_utils import fetch_html, NetworkError
 
 def parse_producthunt(source):
     """
